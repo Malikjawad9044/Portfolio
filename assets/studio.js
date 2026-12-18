@@ -198,19 +198,52 @@ function relatedProject(id){
   const shell=document.createElement('div');
   shell.className='skill-browser';
   menu.before(shell);shell.append(menu,panel);
+  // A connection is either a documented project tool or an explicitly labelled
+  // practice example. Do not imply undocumented tools were used in a project.
+  const connections=[
+    ['agricrop|Build a matrix of rainfall and yield observations.', 'traffic agricrop|Group observations and compare alternative routes or crop yields.', 'agricrop|Fit a regression model and test how one observation changes the prediction.', 'benchmarks|Compare matrix workloads on different hardware.', 'benchmarks|Study the cost of running different network architectures.', 'benchmarks|Explore the work behind a compiled matrix product.', 'agricrop|Plot observations with a fitted trend line.', 'agricrop|Compare distributions and look for outliers.', 'traffic|Represent junctions as nodes and roads as edges.', 'traffic|Change a route and inspect the result in an interactive dashboard.'],
+    ['traffic wumpus agricrop|Model decisions, explore a graph or test a statistical relationship.', 'registration|Coordinate threads competing for a shared seat.', 'cpp|Give two characters the same command and different movement rules.', 'portfolio fitness|Make a page respond to a slider or validate a booking.', 'cofound|Track proposals and decisions as agents hand a plan to the founder.', 'hospital|Query a schedule and keep bookings consistent.', 'breakout|Translate movement into coordinates and detect boundary collisions.'],
+    ['portfolio fitness agricrop|Structure accessible controls and meaningful page content.', 'portfolio fitness agricrop|Adapt layouts and visual feedback to different screens.', 'cofound|Keep a founder’s decision and the agent interface in sync.', 'wumpus|Show the evidence behind an agent’s next move in a web interface.', 'cofound|Bring the startup workspace into a desktop application.', 'cofound|Render the animated virtual office and its agents.', 'cofound|Prototype the path from proposal to approval before implementation.'],
+    ['hospital|Organize patient, booking and billing records in a relational database.', 'hospital|Implement checks and updates with stored procedures and triggers.', 'registration|Simulate competing requests with Linux threads.', 'wumpus|Practice packaging a Python web interface and its dependencies.', 'campus|Test redundant links and simulate network failures.', 'campus|Inspect TCP and UDP packets to understand network behavior.'],
+    ['portfolio traffic|Track changes to code and review earlier revisions.', 'portfolio traffic wumpus|Explore source code and published project history.', 'benchmarks agricrop|Keep experiments, calculations and charts together.', 'portfolio cofound|Navigate interface code and debug interactions.'],
+    ['traffic wumpus|Use a queue or a graph to organize possible moves.', 'traffic wumpus|Compare search strategies and the states they visit.', 'cpp|Switch character types while keeping the same movement command.', 'agricrop|Change a data point and inspect the correlation and fitted line.', 'campus|Cut a link and check how a backup path responds.', 'registration|Compare two competing threads with and without a mutex.']
+  ];
+  const palette=['#c1fa68','#8ec6ff','#ccb0ff','#6cebd6','#ffbd84','#ff9ea0'];
+  const ray=(color,y)=>'<path d="M 0 75 C 40 75 44 '+y+' 100 '+y+'" stroke="'+color+'"/>';
   function choose(index){
     const name=groups[index].querySelector('h3').textContent;
     const names=groups[index].querySelector('p').textContent.split(', ');
     [...menu.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-    panel.innerHTML='<div class="skill-entry"><h3 id="skill-title"></h3><ul></ul><p>Explore related work</p><div class="examples"></div></div>';
+    panel.style.setProperty('--gem',palette[index]);
+    panel.innerHTML='<div class="skill-entry"><h3 id="skill-title"></h3><ul aria-label="Explore individual skills"></ul><div class="signal-map"><div class="hub" aria-hidden="true"><i class="icon"></i></div><svg aria-hidden="true" viewBox="0 0 100 150" preserveAspectRatio="none"></svg><div class="examples"></div></div><div class="skill-caption" role="status"></div></div>';
     one('#skill-title').textContent=name;
-    for(const [i,skill] of names.entries()){
-      const chip=document.createElement('li');
-      chip.textContent=skill;
-      chip.style.setProperty('--delay',i*16+'ms');
-      panel.querySelector('ul').append(chip);
+    const graph=panel.querySelector('.signal-map'),wires=graph.querySelector('svg');
+    const hub=graph.querySelector('.hub'),links=graph.querySelector('.examples');
+    hub.firstElementChild.textContent=glyphs[index];
+    const caption=panel.querySelector('.skill-caption');
+    let active=-1;
+    function trace(i){
+      active=i;
+      const [ids,description]=i===-1?[examples[index].join(' '),'Select a skill to see related demos. Choose a project to try it.']:connections[index][i].split('|');
+      const projects=ids.split(' ');
+      [...panel.querySelectorAll('li button')].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      links.replaceChildren(...projects.map(relatedProject));
+      wires.innerHTML=[...links.children].map((b,k)=>{
+        const y=75+(k-(projects.length-1)/2)*50;
+        const line=ray(b.style.getPropertyValue('--swatch'),y);
+        return '<g>'+line+line+'</g>';
+      }).join('');
+      caption.textContent=(i<0?'':names[i]+' · ')+description;
+      graph.style.setProperty('--turn',((i+1)*36)+'deg');
     }
-    panel.querySelector('.examples').append(...examples[index].map(relatedProject));
+    for(const [i,skill] of names.entries()){
+      const chip=document.createElement('li'),button=document.createElement('button');
+      button.type='button';button.textContent=skill;
+      button.onclick=()=>trace(active===i?-1:i);
+      chip.style.setProperty('--delay',i*12+'ms');
+      chip.append(button);panel.querySelector('ul').append(chip);
+    }
+    trace(-1);
   }
   groups.forEach((entry,i)=>{
     const button=document.createElement('button');
@@ -238,21 +271,91 @@ function relatedProject(id){
     button.prepend(index==='3'?'Hackathon project · ':'Related demo · ');
     milestones[index].querySelector('div').append(button);
   }
+  const labels=['External relations','Bug Buster · Round 2','Programming competition','Build with AI','Data science & ML','Networking','Speed programming','Security team'];
+  const icons=['\uf2b5','\uf188','\uf121','\uf0eb','\uf201','\uf6ff','\uf135','\uf3ed'];
+  const tones=['#c1fa68','#ffb595','#c8a3ff','#7cebdc','#8bbbff','#83e4ff','#ffca67','#fca8ce'];
+  const focus=document.createElement('div');
+  focus.className='journey-focus';
+  focus.innerHTML='<div class="print-area"><div class="stamp"></div></div><div class="journey-controls"><button type="button" aria-label="Previous milestone">←</button><span aria-live="polite"></span><button type="button" aria-label="Next milestone">→</button></div>';
+  const stamp=focus.querySelector('.stamp'),stage=focus.firstElementChild;
+  const [prev,next]=focus.querySelectorAll('button');
+  const small=matchMedia('(max-width: 900px)');
+  let current=0,visible=[];
+  const titles=milestones.map(li=>li.querySelector('h3').textContent);
+  const dates=milestones.map(li=>li.firstElementChild.textContent);
+  const subheads=milestones.map(li=>li.querySelector('p').textContent);
+  const stops=milestones.map((li,i)=>{
+    const title=li.querySelector('h3'),b=document.createElement('button');
+    b.type='button';b.textContent=titles[i];
+    b.className='milestone-link';title.replaceChildren(b);
+    b.onclick=()=>pick(i,true);
+    return b;
+  });
+  // Each milestone has a different set of loops, cut from the same engraving.
+  function engraving(i){
+    let paths='';
+    const petals=[9,6,11,5,8,12,7,10][i];
+    for(let j=0;j<23;j++){
+      const t=j/22,rx=68+t*41,ry=44+t*9;
+      paths+='<ellipse cx="0" cy="0" rx="'+rx+'" ry="'+ry+'" transform="rotate('+(j*180/23+i*17)+')" opacity="'+(.27+t*.56)+'"/>';
+    }
+    for(let j=0;j<petals*3;j++){
+      paths+='<ellipse cx="0" cy="-78" rx="'+(105/petals+3)+'" ry="43" transform="rotate('+(j*120/petals)+')" opacity=".68"/>';
+    }
+    return '<svg viewBox="-133 -133 266 266" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".82"><circle r="129" stroke-dasharray="1 5"/><g class="spin-print">'+paths+'</g><circle r="39" fill="#0d1310"/><circle r="34" opacity=".55"/></g></svg>';
+  }
+  function place(){
+    if(small.matches)milestones[current].append(focus);
+    else heading.append(focus);
+  }
+  function pick(i,move=false){
+    current=i;
+    stops.forEach((b,n)=>{
+      b.setAttribute('aria-pressed',String(i===n));
+      milestones[n].classList.toggle('picked',i===n);
+    });
+    const pos=visible.indexOf(i);
+    focus.style.setProperty('--foil',tones[i]);
+    stamp.innerHTML='<div class="edition"><span>'+types[i]+'</span><span>'+dates[i]+'</span></div><div class="seal">'+engraving(i)+'<i class="icon" aria-hidden="true">'+icons[i]+'</i></div><div class="milestone-name">'+labels[i]+'</div>';
+    focus.querySelector('.journey-controls span').textContent=String(pos+1).padStart(2,'0')+' / '+String(visible.length).padStart(2,'0');
+    focus.setAttribute('aria-label',titles[i]+' · '+subheads[i]);
+    focus.setAttribute('role','group');
+    place();
+    if(move&&small.matches){
+      const row=milestones[i],r=row.getBoundingClientRect();
+      if(r.top<76||r.bottom>window.innerHeight)row.scrollIntoView({block:'start'});
+    }
+  }
+  function turn(delta,control){
+    pick(visible[(visible.indexOf(current)+delta+visible.length)%visible.length],true);
+    if(control)control.focus({preventScroll:true});
+  }
+  prev.onclick=()=>turn(-1,prev);
+  next.onclick=()=>turn(1,next);
+  small.addEventListener?.('change',place);
+  let startX=0,startY=0;
+  stage.onpointerdown=e=>{startX=e.clientX;startY=e.clientY;stage.setPointerCapture(e.pointerId);};
+  stage.onpointerup=e=>{
+    if(!stage.hasPointerCapture(e.pointerId))return;
+    const dx=e.clientX-startX;
+    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(e.clientY-startY)*1.5)turn(dx<0?1:-1);
+  };
+  stage.onpointermove=e=>{
+    if(e.pointerType!=='mouse'||document.documentElement.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    stamp.style.transform='perspective(800px) rotateY('+((x-.5)*11)+'deg) rotateX('+((.5-y)*10)+'deg)';
+    stamp.style.setProperty('--glint',x*100+'%');
+  };
+  stage.onpointerleave=()=>{stamp.style.transform='';stamp.style.removeProperty('--glint');};
   function update(category){
-    let total=0;
+    visible=[];
     for(const item of bar.children)item.setAttribute('aria-pressed',String(item.textContent===category));
     milestones.forEach((li,i)=>{
       li.hidden=category!=='All'&&types[i]!==category;
-      if(!li.hidden){
-        li.style.setProperty('--delay',total*35+'ms');
-        if(li.animate&&!document.documentElement.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-          li.getAnimations().forEach(a=>a.cancel());
-          li.animate([{opacity:.25,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:230,delay:total*28,fill:'backwards',easing:'ease-out'});
-        }
-        total++;
-      }
+      if(!li.hidden)visible.push(i);
     });
-    count.textContent=total+' of '+milestones.length+' milestones';
+    count.textContent=visible.length+' of '+milestones.length+' milestones';
+    pick(visible.includes(current)?current:visible[0]);
     markCurrent();
   }
   for(const category of ['All','Campus','Competitions','Training']){

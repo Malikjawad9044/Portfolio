@@ -305,3 +305,85 @@ figcaption button[aria-pressed=true]{color:var(--accent)}
 @keyframes step-in{from{opacity:.15;transform:translateY(7px)}}
 @keyframes agent-in{0%{transform:scale(.87)}50%{transform:translateY(-3px)}}
 @keyframes blink{45%{transform:scaleY(.24)}}
+
+/* Skill connections */
+.skill-panel{padding:clamp(20px,2.1vw,32px);background:radial-gradient(ellipse at 5% 80%,color-mix(in srgb,var(--gem) 9%,transparent),transparent 63%),var(--surface)}
+.skill-entry li{padding:0;border:none;background:none}
+.skill-entry li button{min-height:37px;padding:7px 12px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
+.skill-entry li button:hover,.skill-entry li button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.skill-entry li button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent);background:var(--tint)}
+.signal-map{margin:18px 0 12px;display:grid;grid-template-columns:92px minmax(60px,1fr) minmax(190px,48%);min-height:150px;align-items:center}
+.signal-map .hub{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;color:var(--gem);font-size:1.5rem;position:relative;border:1px solid currentColor;background:radial-gradient(circle,#24312b,#090b0a 70%);box-shadow:0 0 34px color-mix(in srgb,var(--gem) 18%,transparent)}
+.hub:before,.hub:after{position:absolute;content:'';border-radius:50%;inset:5px;border:1px dashed currentColor;opacity:.62;transform:rotate(var(--turn,0deg));transition:transform .55s}
+.hub:after{inset:13px;border-style:solid;opacity:.36}
+.signal-map svg{width:100%;height:150px;overflow:visible}
+.signal-map path{fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:.42}
+.signal-map path+path{opacity:1;stroke-width:3;stroke-linecap:round;stroke-dasharray:3 190}
+.signal-map .examples{display:grid;gap:0;min-width:0}
+.signal-map .example-link{height:50px;padding:0 0 0 2px;font-size:clamp(.81rem,1.18vw,.96rem);line-height:1.23}
+.signal-map .example-link:before{background:var(--swatch);border-radius:50%;width:10px;height:10px;box-shadow:0 0 12px var(--swatch)}
+.signal-map .example-link:after{margin-left:auto}
+.skill-caption{padding-top:14px;border-top:1px solid var(--line);font-size:.92rem;line-height:1.56;color:var(--soft);min-height:60px}
+@media(max-width:1100px){
+  .signal-map{grid-template-columns:62px minmax(39px,1fr) minmax(160px,53%)}
+  .signal-map .hub{font-size:1.05rem}.hub:after{inset:10px}
+}
+@media(max-width:500px){
+  .skill-panel{padding:16px}.skill-entry li button{padding:6px 9px;min-height:38px}
+  .signal-map{grid-template-columns:52px minmax(27px,1fr) 61%;margin:12px 0}
+  .signal-map .example-link{font-size:.78rem;gap:6px}
+  .skill-caption{font-size:.85rem}.hub:after{display:none}
+}
+/* A live, illustrated index of the milestones */
+#certifications{gap:6%;grid-template-columns:minmax(0,.96fr) minmax(0,1.28fr)}
+#certifications>div:first-child>p{margin-top:10px}
+#certifications .journey-filter{margin:18px 0 12px}
+.journey-focus{width:min(100%,440px);margin-top:20px}
+.print-area{touch-action:pan-y;cursor:grab;user-select:none}
+.print-area:active{cursor:grabbing}
+.stamp{border-radius:20px;position:relative;isolation:isolate;display:grid;justify-items:center;gap:8px;color:var(--foil);background:radial-gradient(ellipse at var(--glint,45%) 47%,color-mix(in srgb,var(--foil) 19%,transparent),transparent 67%),#0c1110;border:1px solid color-mix(in srgb,var(--foil) 42%,#101712);box-shadow:inset 0 0 48px #0005;padding:17px 20px 21px;transition:transform .18s ease-out;overflow:hidden}
+.stamp:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 0% 100%,transparent 0 7px,currentColor 7.5px 8px,transparent 8.5px 13px);opacity:.09;mask-image:linear-gradient(125deg,black,transparent 54%,black)}
+.edition,.journey-controls{display:flex;align-items:center;justify-content:space-between;width:100%;font:400 .7rem/1.45 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.seal{width:clamp(142px,24vh,228px);max-width:85%;aspect-ratio:1;position:relative;display:grid;place-items:center}
+.seal svg{width:100%;position:absolute;inset:0;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--foil) 29%,transparent))}
+.seal i{position:relative;font-size:clamp(1.04rem,2.3vh,1.55rem)}
+.milestone-name{color:#f3f6f0;font-weight:620;letter-spacing:-.04em;font-size:clamp(1.12rem,1.75vw,1.5rem);line-height:1.25;text-align:center}
+.journey-controls{margin-top:9px;color:var(--soft)}
+.journey-controls button{display:grid;place-items:center;width:44px;height:44px;font:1.3rem/1 Arial;border:1px solid var(--line);border-radius:50%;color:var(--ink)}
+.journey-controls button:hover{color:var(--bg);background:var(--accent)}
+.timeline li{scroll-margin-top:12px;transition:background .25s}
+.timeline li:not(.picked):before{background:var(--bg)}
+.timeline li.picked:before{background:var(--accent);box-shadow:0 0 0 5px var(--tint),0 0 16px var(--accent)}
+.milestone-link{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;letter-spacing:inherit;line-height:1.3;gap:13px;padding:9px 0;margin:-9px 0}
+.milestone-link:after{content:'+';color:var(--soft);font-weight:400;font-size:1.15rem}
+.milestone-link[aria-pressed=true]{color:var(--accent)}
+.milestone-link[aria-pressed=true]:after{content:'✓';color:var(--accent)}
+.timeline .example-link{position:relative;z-index:1}
+@media(min-width:901px){
+  .milestone-link:before{position:absolute;content:'';inset:0}
+  #certifications>div:first-child{top:calc(var(--bar) + 18px)}
+}
+@media(min-width:901px) and (max-height:760px){
+  #certifications>div:first-child h2{font-size:3.3rem}
+  .stamp{padding:13px 16px 16px}.seal{width:150px}
+  .journey-focus{margin-top:12px}
+}
+@media(min-width:901px) and (max-height:640px){#certifications>div:first-child{position:static}}
+@media(max-width:900px){
+  #certifications{grid-template-columns:1fr;gap:18px}
+  #certifications .timeline li{grid-template-columns:1fr;gap:7px}
+  .journey-focus{margin:9px auto 0}
+  .seal{width:155px}
+  .stamp{padding:14px 13px 17px}
+  .edition{font-size:.63rem}
+  .timeline .milestone-link{min-height:45px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .signal-map path+path{animation:flow-skill 2.6s linear infinite}
+  .signal-map g:nth-child(2) path+path{animation-delay:-.85s}
+  .signal-map g:nth-child(3) path+path{animation-delay:-1.65s}
+  .spin-print{animation:seal-turn 65s linear infinite}
+  .seal,.milestone-name,.signal-map .example-link{animation:step-in .32s ease-out backwards}
+}
+@keyframes seal-turn{to{transform:rotate(360deg)}}
+@keyframes flow-skill{to{stroke-dashoffset:-193}}
