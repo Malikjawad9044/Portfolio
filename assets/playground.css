@@ -1,5 +1,4 @@
 /* The portrait and the particle field share one stage. */
-.mask-defs{position:absolute;pointer-events:none}
 .progress{height:2px;background:var(--accent);position:absolute;inset:auto 0 -1px;transform:scaleX(var(--read,0));transform-origin:left}
 .logo span{display:inline-block;font:normal 1.2rem/1 Arial;vertical-align:top;margin:6px 0 0 7px;transform:skewX(12deg)}
 .nav-actions .pill{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 40%,transparent)}
@@ -14,12 +13,15 @@
 .intro .available{color:var(--ink)}
 .lead{max-width:43ch;text-wrap:balance}
 h1 em{font-size:1.13em;letter-spacing:-.03em}
-.stage figure{position:absolute;right:-3%;width:51%;height:100%;display:flex;justify-content:center;align-items:center;isolation:isolate}
-.portrait{height:min(108%,54vw,790px);max-width:100%;aspect-ratio:1145/1374;position:relative;isolation:isolate;--split:100%;clip-path:url(#silhouette);mask-image:linear-gradient(black 56%,#000a 72%,transparent 94%);cursor:ew-resize;touch-action:pan-y;user-select:none}
-.portrait img,.portrait canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
-.portrait img{filter:grayscale(1) contrast(1.12) brightness(.95)}
-.portrait canvas{clip-path:inset(0 0 0 var(--split));background:#11190a}
-figcaption{position:absolute;bottom:5%;z-index:2;gap:15px;font-size:.73rem;line-height:1;color:var(--ink);background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);backdrop-filter:blur(14px);padding:0 19px;border-radius:40px}
+/* Use the native image proportions in both themes. Only the outer frame trims
+   the background. The photograph itself stays opaque, including the collar. */
+.stage figure{position:absolute;right:-3%;width:51%;height:100%;display:flex;flex-direction:column;gap:24px;justify-content:center;align-items:center;isolation:isolate}
+.portrait{width:min(83%,clamp(414px,100svh - 287px,520px));flex:none;aspect-ratio:1;position:relative;isolation:isolate;--split:100%;overflow:hidden;border-radius:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;background:#52565b;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 32%,transparent),0 0 0 7px color-mix(in srgb,var(--bg) 80%,transparent),0 0 0 8px color-mix(in srgb,var(--accent) 38%,transparent),0 12px 40px #0002}
+.portrait img,.portrait canvas{position:absolute;pointer-events:none;display:block}
+.portrait img{width:118%;max-width:none;height:auto;left:-9%;top:-7%}
+.portrait canvas{inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--split));background:#11190a}
+.full-photo{border-left:1px solid var(--line);display:grid;place-items:center;min-height:30px;padding-left:14px;font-size:.86rem}
+figcaption{position:relative;z-index:2;gap:15px;font-size:.73rem;line-height:1;color:var(--ink);background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);backdrop-filter:blur(14px);padding:0 19px;border-radius:40px}
 figcaption button{padding:14px 0;text-transform:uppercase;letter-spacing:.08em}
 figcaption button[aria-pressed=true]{color:var(--accent)}
 #reveal{appearance:none;direction:rtl;cursor:ew-resize;width:100px;height:35px;background:linear-gradient(var(--soft),var(--soft)) center/100% 1px no-repeat;margin:0}
@@ -31,15 +33,14 @@ figcaption button[aria-pressed=true]{color:var(--accent)}
 .stage-foot button,.scroll-more{padding:10px 0;text-transform:inherit;letter-spacing:inherit}
 .scroll-more{position:absolute;left:50%;transform:translateX(-50%)}
 .scroll-more span{font-size:1rem}
-@media(min-width:1500px){.portrait{height:min(110%,780px)}}
-@media(max-width:1050px){.stage{min-height:clamp(490px,59vw,650px)}.lead{max-width:38ch}.portrait{height:auto;width:100%}.intro{padding-block:38px}.hero-actions{gap:12px}.stage figure{right:-4%}}
+@media(max-width:1050px){.stage{min-height:clamp(490px,59vw,650px)}.lead{max-width:38ch}.intro{padding-block:38px}.hero-actions{gap:12px}.stage figure{right:-4%}}
 @media(max-width:760px){
   .stage{display:flex;flex-direction:column;min-height:0;align-items:stretch}
   .intro{padding:clamp(35px,6vh,56px) 0 0}.intro .available{font-size:.64rem}
   .intro h1{font-size:min(12.25vw,5.2rem);margin:17px 0 20px}.lead{max-width:46ch}
-  .stage figure{position:relative;right:auto;height:auto;width:min(108%,454px);align-self:center;margin:-7px 0 0;aspect-ratio:1.01}
-  .portrait{width:99%;margin-top:8%}
-  figcaption{bottom:2%;font-size:.67rem}
+  .stage figure{position:relative;right:auto;height:auto;width:min(100%,448px);align-self:center;margin:33px 0 0;gap:21px}
+  .portrait{width:86%}
+  figcaption{font-size:.67rem;gap:12px;padding:0 15px}
   .stage-foot{min-height:59px;font-size:.58rem}.stage-foot time{margin-left:4px}.scroll-more{display:none}
   .hero-actions{gap:12px}.shortcuts{gap:2px}.hero-actions .primary{font-size:.85rem;padding-inline:16px;gap:12px}
 }
@@ -203,14 +204,8 @@ figcaption button[aria-pressed=true]{color:var(--accent)}
   #demo .lab-widget .switches button{padding-block:4px}
   #demo .legend{justify-content:space-between}
 }
-@media(min-width:1051px){
-  .stage .portrait{height:min(108%,52vw,757px);width:auto;max-width:none}
-}
 @media(max-width:760px){
-  .stage figure{min-height:0;height:min(93vw,450px);aspect-ratio:auto;margin:6px 0 0}
-  .stage figure .portrait{flex:none;width:auto;height:121%;margin-top:5%}
   .stage-foot{margin-top:9px}
-  .stage figcaption{bottom:0}
   .intro{padding-top:clamp(29px,4.6vh,48px)}
 }
 @media(min-width:541px) and (max-height:800px){

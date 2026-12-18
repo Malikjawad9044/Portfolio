@@ -14,7 +14,7 @@
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/studio.css?v=3">
-  <link rel="stylesheet" href="assets/playground.css?v=5">
+  <link rel="stylesheet" href="assets/playground.css?v=6">
   <noscript><style>
     .case-copy{display:block}.project.compact{display:block}.launch,#motion,.view-tools{display:none!important}.project{grid-column:1/-1}
     .portrait canvas,.portrait input,.seam,figcaption,.filters,.search,#theme,#menu,#lab,[href="#lab"],#copy,.arrow,.title button:before,.teaser{display:none}
@@ -22,17 +22,10 @@
   </style></noscript>
   <script src="assets/demos.js?v=4" defer></script>
   <script src="assets/studio.js?v=5" defer></script>
-  <script src="assets/visuals.js?v=3" defer></script>
+  <script src="assets/visuals.js?v=6" defer></script>
   <script src="assets/routes.js?v=3" defer></script>
 </head>
 <body>
-  <svg aria-hidden="true" class="mask-defs" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <clipPath id="silhouette" clipPathUnits="objectBoundingBox">
-        <path transform="scale(.000873362 .000727802)" d="M0 1095 L48 960 Q67 870 108 862 L382 745 L459 680 L460 644 Q428 608 413 558 Q388 560 374 519 Q352 446 383 455 L373 420 L359 399 L354 355 L350 365 L350 319 Q348 259 407 200 L394 201 Q427 165 491 160 L475 157 Q550 134 593 149 Q638 148 700 196 L697 186 Q751 218 769 247 L765 232 Q811 280 799 338 L805 330 Q800 387 760 455 Q786 449 780 486 Q770 545 741 552 Q731 601 693 646 L695 669 L735 731 Q844 793 1100 861 Q1133 867 1145 984 L1145 1374 H0 Z"/>
-      </clipPath>
-    </defs>
-  </svg>
   <a href="#main" class="skip">Skip to content</a>
   <header>
     <div class="progress" aria-hidden="true"></div>
@@ -71,12 +64,13 @@
       <figure>
         <div class="portrait">
           <img src="assets/jawad.webp" alt="Muhammad Jawad ul Hassan" width="1145" height="1374" fetchpriority="high">
-          <canvas aria-hidden="true" id="ascii"></canvas>
+          <canvas aria-hidden="true" id="ascii" hidden></canvas>
         </div>
         <figcaption id="hint">
           <button type="button" data-at="100">Photo</button>
-          <input type="range" id="reveal" min="0" max="100" value="100" aria-label="Reveal original portrait or ASCII portrait">
+          <input type="range" id="reveal" autocomplete="off" min="0" max="100" value="100" aria-label="Reveal original portrait or ASCII portrait">
           <button type="button" data-at="0">ASCII</button>
+          <a class="full-photo" href="assets/jawad.webp" aria-label="Open full-size photo in a new tab" target="_blank" rel="noopener noreferrer" title="Open full-size photo"><i class="icon" aria-hidden="true">&#xf065;</i></a>
         </figcaption>
       </figure>
       </div>

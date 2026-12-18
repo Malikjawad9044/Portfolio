@@ -6,6 +6,9 @@
   const range=document.getElementById('reveal');
   const setSplit=()=>{
     const val=range.valueAsNumber;
+    const refresh=val<100 && canvas.hidden;
+    canvas.hidden=val===100;
+    if(refresh)raster();
     container.style.setProperty('--split',val+'%');
     range.setAttribute('aria-valuetext',val+'% photo, '+(100-val)+'% ASCII');
     document.querySelectorAll('[data-at]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.at===range.value)));
@@ -16,22 +19,38 @@
     range.value=Math.round(100*(e.clientX-r.left)/r.width);
     setSplit();
   }
-  container.onpointerdown=e=>{if(e.button===0){container.setPointerCapture(e.pointerId);slide(e);}};
-  container.onpointermove=e=>{if(container.hasPointerCapture(e.pointerId))slide(e);};
+  // A tap or vertical scroll on the photo should never obscure the face.
+  let gesture=null;
+  container.onpointerdown=e=>{
+    if(e.isPrimary&&e.button===0){
+      container.setPointerCapture(e.pointerId);
+      gesture={x:e.clientX,y:e.clientY,drag:false};
+    }
+  };
+  container.onpointermove=e=>{
+    if(!gesture||!container.hasPointerCapture(e.pointerId))return;
+    const dx=Math.abs(e.clientX-gesture.x),dy=Math.abs(e.clientY-gesture.y);
+    if(!gesture.drag && (dx<7||dx<dy))return;
+    gesture.drag=true;
+    slide(e);
+  };
+  container.onlostpointercapture=()=>{gesture=null;};
   document.querySelectorAll('[data-at]').forEach(btn=>btn.onclick=()=>{
     range.value=btn.dataset.at; setSplit();
   });
+  range.value=range.defaultValue;
   setSplit();
   const glyphs=[" ",".",":",";.",":-","!|/","<>:","+=1","*x0","o*1","OX","08","%&","#","@"];
   function raster(){
     if(!img.naturalWidth||!canvas.clientWidth)return;
     const w=canvas.clientWidth,h=canvas.clientHeight;
-    const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);
+    const box=container.getBoundingClientRect(),photo=img.getBoundingClientRect();
+    const scale=img.naturalWidth/photo.width;
     const cols=Math.max(72,Math.round(w/4.35)),rows=Math.round(h/(w/cols*1.38));
     const grid=document.createElement('canvas');grid.width=cols;grid.height=rows;
     const source=grid.getContext('2d');
     source.imageSmoothingQuality='high';
-    source.drawImage(img,(img.naturalWidth-w/scale)*.5,(img.naturalHeight-h/scale)*.32,w/scale,h/scale,0,0,cols,rows);
+    source.drawImage(img,(box.left-photo.left)*scale,(box.top-photo.top)*scale,box.width*scale,box.height*scale,0,0,cols,rows);
     const data=source.getImageData(0,0,cols,rows).data;
     const c=canvas.getContext('2d'),dpr=Math.min(3,Math.max(2,window.devicePixelRatio||1));
     canvas.width=w*dpr;canvas.height=h*dpr;
@@ -174,7 +193,8 @@
     field.width=Math.round(w*ratio);field.height=Math.round(h*ratio);
     ctx.setTransform(ratio,0,0,ratio,0,0);
     const box=figure.getBoundingClientRect(),r=field.getBoundingClientRect();
-    cx=box.left-r.left+box.width*.5;cy=box.top-r.top+box.height*.46;
+    const portrait=figure.querySelector('.portrait').getBoundingClientRect();
+    cx=portrait.left-r.left+portrait.width*.5;cy=portrait.top-r.top+portrait.height*.5;
     size=Math.min(box.width*.47,box.height*.505);
     paint();
   }
