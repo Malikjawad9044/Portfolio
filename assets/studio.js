@@ -160,3 +160,105 @@ one('#copy').onclick=async()=>{
   try {await navigator.clipboard.writeText(email.textContent);one('#copy-note').textContent='Email address copied.';}
   catch {const range=document.createRange();range.selectNodeContents(email);getSelection().removeAllRanges();getSelection().addRange(range);one('#copy-note').textContent='Email selected. Use Copy to copy it.';}
 };
+
+// Open a related case study without changing the visitor’s gallery filters.
+function relatedProject(id){
+  const project=one('#'+id);
+  const link=document.createElement('button');
+  link.type='button';
+  link.className='example-link';
+  link.style.setProperty('--swatch',project.style.getPropertyValue('--hue'));
+  link.textContent=project.querySelector('h3 button').firstChild.textContent;
+  link.setAttribute('aria-haspopup','dialog');
+  link.onclick=()=>{
+    const previous=selected;
+    selected=cards;
+    dialog.addEventListener('close',()=>{selected=previous;},{once:true});
+    showCard(cards.indexOf(project));
+  };
+  return link;
+}
+
+(()=>{
+  const stack=one('#skills .stack');
+  const groups=[...stack.children];
+  const examples=[
+    ['benchmarks','traffic','agricrop'],['wumpus','cpp','registration'],
+    ['cofound','portfolio','fitness'],['campus','hospital','registration'],
+    ['portfolio','benchmarks'],['traffic','cpp','registration']
+  ];
+  const glyphs=['\uf5dc','\uf121','\uf108','\uf1c0','\uf7d9','\uf542'];
+  const menu=document.createElement('div'),panel=document.createElement('section');
+  menu.className='skill-menu';
+  menu.setAttribute('role','group');
+  menu.setAttribute('aria-label','Skill categories');
+  panel.className='skill-panel';panel.id='skill-panel';
+  panel.setAttribute('aria-labelledby','skill-title');
+  stack.replaceWith(menu,panel);
+  const shell=document.createElement('div');
+  shell.className='skill-browser';
+  menu.before(shell);shell.append(menu,panel);
+  function choose(index){
+    const name=groups[index].querySelector('h3').textContent;
+    const names=groups[index].querySelector('p').textContent.split(', ');
+    [...menu.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    panel.innerHTML='<div class="skill-entry"><h3 id="skill-title"></h3><ul></ul><p>Explore related work</p><div class="examples"></div></div>';
+    one('#skill-title').textContent=name;
+    for(const [i,skill] of names.entries()){
+      const chip=document.createElement('li');
+      chip.textContent=skill;
+      chip.style.setProperty('--delay',i*16+'ms');
+      panel.querySelector('ul').append(chip);
+    }
+    panel.querySelector('.examples').append(...examples[index].map(relatedProject));
+  }
+  groups.forEach((entry,i)=>{
+    const button=document.createElement('button');
+    button.type='button';button.setAttribute('aria-controls',panel.id);
+    const icon=document.createElement('i');icon.className='icon';icon.setAttribute('aria-hidden','true');icon.textContent=glyphs[i];
+    button.append(icon,entry.querySelector('h3').textContent);
+    button.onclick=()=>choose(i);
+    menu.append(button);
+  });
+  choose(0);
+})();
+
+(()=>{
+  const heading=one('#certifications>div'), milestones=many('.timeline li');
+  const types=['Campus','Competitions','Competitions','Competitions','Training','Training','Competitions','Campus'];
+  const links={3:'agriculture',4:'agricrop',5:'campus'};
+  const bar=document.createElement('div'),count=document.createElement('output');
+  bar.className='journey-filter';
+  bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter milestones');
+  count.className='milestone-count';
+  count.setAttribute('aria-live','polite');
+  heading.append(bar,count);
+  for(const [index,id] of Object.entries(links)){
+    const button=relatedProject(id);
+    button.prepend(index==='3'?'Hackathon project · ':'Related demo · ');
+    milestones[index].querySelector('div').append(button);
+  }
+  function update(category){
+    let total=0;
+    for(const item of bar.children)item.setAttribute('aria-pressed',String(item.textContent===category));
+    milestones.forEach((li,i)=>{
+      li.hidden=category!=='All'&&types[i]!==category;
+      if(!li.hidden){
+        li.style.setProperty('--delay',total*35+'ms');
+        if(li.animate&&!document.documentElement.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+          li.getAnimations().forEach(a=>a.cancel());
+          li.animate([{opacity:.25,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:230,delay:total*28,fill:'backwards',easing:'ease-out'});
+        }
+        total++;
+      }
+    });
+    count.textContent=total+' of '+milestones.length+' milestones';
+    markCurrent();
+  }
+  for(const category of ['All','Campus','Competitions','Training']){
+    const button=document.createElement('button');button.type='button';button.textContent=category;
+    button.onclick=()=>update(category);
+    bar.append(button);
+  }
+  update('All');
+})();

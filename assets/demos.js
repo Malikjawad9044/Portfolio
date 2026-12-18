@@ -18,26 +18,62 @@ const experiments={};
     keys.forEach((key,i)=>key.setAttribute('aria-pressed',String(i===index)));
   }
   experiments.cofound=root=>{
-    const {scene,say,keys:[approve,revise,restart]}=make(root,'Founder review','Scripted demo with sample proposals. No API calls.',group(btn('Approve →','go')+btn('Revise')+btn('Restart')));
+    const {scene,say,keys:[approve,revise,restart]}=make(root,'Founder review','Scripted demo · Sample costs in PKR. Select any agent to revisit a decision.',group(btn('Approve →','go')+btn('Revise')+btn('Restart')));
     const agents=['Research','Strategy','Finance','Tasks'];
     const proposals=[
-      ['Interview 20 students about finding study partners.','Start with five interviews in one department.'],
-      ['Launch a pilot that matches students by course.','Test a waiting list before building the matching tool.'],
-      ['Reserve a small budget for campus posters.','Use student society channels to keep the pilot free.'],
-      ['Recruit volunteers and run a two-week trial.','Run a one-day test and collect feedback.']
+      [['Interview 20 students about finding study partners.',3000],['Start with five interviews in one department.',500]],
+      [['Build a matching prototype for two courses.',4500],['Test demand with a simple signup page.',1000]],
+      [['Print posters for the campus launch.',2000],['Ask student societies to share the link.',0]],
+      [['Run a two-week trial with study groups.',2500],['Host one feedback session with volunteers.',500]]
     ];
     let step=0;
-    const choices=[0,0,0,0];
+    const budget=10000,choices=[0,0,0,0],approved=new Set();
+    const money=n=>'Rs '+n.toLocaleString('en-US');
+    const plan=()=>proposals.map((options,i)=>options[choices[i]]);
+    scene.innerHTML='<div class="team" role="group" aria-label="Review agent proposals"></div><div class="cost"><span>Pilot estimate</span><strong></strong></div><div class="cost-track"><span></span></div><div class="brief"></div>';
+    const team=scene.querySelector('.team'),brief=scene.querySelector('.brief');
+    const agentButtons=agents.map((name,i)=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.innerHTML='<span class="bot" aria-hidden="true"><span></span></span>'+name;
+      b.onclick=()=>{step=i;draw();};
+      team.append(b);return b;
+    });
     function draw(){
-      const done=step===4;
-      scene.innerHTML=`<div class="agents">${agents.map((name,i)=>`<div class="${i<step?'done':i===step?'active':''}"><b>${i<step?'✓':'0'+(i+1)}</b>${name}</div>`).join('')}</div><div class="brief">${done?'<b>Pilot approved</b><ol>'+proposals.map((p,i)=>'<li>'+p[choices[i]]+'</li>').join('')+'</ol>':`<b>Study partner app · ${agents[step]}</b><p>${proposals[step][choices[step]]}</p>`}</div>`;
-      approve.disabled=revise.disabled=done;
-      revise.textContent=!done&&choices[step]?'Use original':'Revise';
-      say(done?'All four proposals approved. Restart to explore another plan.':`${step} of 4 approved. ${choices[step]?'Review the alternative.':'Approve this idea or ask for a revision.'}`);
+      const plans=plan(),cost=plans.reduce((sum,p)=>sum+p[1],0),done=step===4;
+      const over=cost>budget;
+      scene.classList.toggle('over',over);
+      scene.querySelector('.cost strong').textContent=money(cost)+' / '+money(budget);
+      scene.querySelector('.cost-track span').style.width=Math.min(100,cost/budget*100)+'%';
+      agentButtons.forEach((b,i)=>{
+        b.classList.toggle('signed',approved.has(i));
+        b.setAttribute('aria-pressed',String(i===step));
+        b.setAttribute('aria-label',agents[i]+(approved.has(i)?', approved':', for review'));
+      });
+      const heading=done?(over?'Review the budget':'Pilot approved'):'Study partner app · '+agents[step];
+      brief.innerHTML='<b>'+heading+'</b>'+(done?'<ol>'+plans.map(([p])=>'<li>'+p+'</li>').join('')+'</ol>':'<p>'+plans[step][0]+'</p><small>'+money(plans[step][1])+'</small>');
+      approve.disabled=done;revise.disabled=done&&!over;
+      approve.textContent=done?'Reviewed':approved.has(step)?'Continue →':'Approve →';
+      revise.textContent=done?'Review cost':choices[step]?'Use original':'Revise';
+      if(done&&!over)revise.hidden=true;else revise.hidden=false;
+      const balance=over?money(cost-budget)+' over budget.':money(budget-cost)+' left.';
+      say(done?'All four proposals approved. '+balance+(over?' Revise a proposal before launch.':' Ready to launch.'):
+        approved.size+' of 4 approved. '+balance+(choices[step]?' Review the alternative.':''));
     }
-    approve.onclick=()=>{step++;draw();if(step===4)restart.focus();};
-    revise.onclick=()=>{choices[step]^=1;draw();};
-    restart.onclick=()=>{step=0;choices.fill(0);draw();};
+    approve.onclick=()=>{
+      approved.add(step);
+      step=agents.findIndex((_,i)=>!approved.has(i));
+      if(step===-1)step=4;
+      draw();
+      if(step===4)(revise.hidden?restart:revise).focus({preventScroll:true});
+    };
+    revise.onclick=()=>{
+      if(step===4){
+        const costs=plan().map(p=>p[1]);step=costs.indexOf(Math.max(...costs));
+      }else{choices[step]^=1;approved.delete(step);}
+      draw();
+    };
+    restart.onclick=()=>{step=0;choices.fill(0);approved.clear();draw();};
     draw();
   };
 
