@@ -194,7 +194,7 @@
     ctx.setTransform(ratio,0,0,ratio,0,0);
     const box=figure.getBoundingClientRect(),r=field.getBoundingClientRect();
     const portrait=figure.querySelector('.portrait').getBoundingClientRect();
-    cx=portrait.left-r.left+portrait.width*.5;cy=portrait.top-r.top+portrait.height*.5;
+    cx=portrait.left-r.left+portrait.width*.5;cy=portrait.top-r.top+portrait.height*.46;
     size=Math.min(box.width*.47,box.height*.505);
     paint();
   }

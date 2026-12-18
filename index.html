@@ -14,15 +14,15 @@
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/studio.css?v=3">
-  <link rel="stylesheet" href="assets/playground.css?v=6">
+  <link rel="stylesheet" href="assets/playground.css?v=7">
   <noscript><style>
     .case-copy{display:block}.project.compact{display:block}.launch,#motion,.view-tools{display:none!important}.project{grid-column:1/-1}
     .portrait canvas,.portrait input,.seam,figcaption,.filters,.search,#theme,#menu,#lab,[href="#lab"],#copy,.arrow,.title button:before,.teaser{display:none}
     .title button{pointer-events:none;color:inherit}.case-copy p{margin-block:10px}
   </style></noscript>
   <script src="assets/demos.js?v=4" defer></script>
-  <script src="assets/studio.js?v=5" defer></script>
-  <script src="assets/visuals.js?v=6" defer></script>
+  <script src="assets/studio.js?v=7" defer></script>
+  <script src="assets/visuals.js?v=7" defer></script>
   <script src="assets/routes.js?v=3" defer></script>
 </head>
 <body>
@@ -32,9 +32,10 @@
     <nav class="wrap" aria-label="Main navigation">
       <a class="logo" href="#home" aria-label="Jawad, home">MJ<span aria-hidden="true">✳</span></a>
       <div id="links">
+        <a href="#about">About</a>
         <a href="#projects">Work</a>
         <a href="#lab">Route lab</a>
-        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#certifications">Journey</a>
       </div>
       <div class="nav-actions">
@@ -76,8 +77,24 @@
       </div>
       <div class="wrap stage-foot">
         <span><i class="icon" aria-hidden="true">&#xf0ac;</i> Lahore, PK <time class="clock"></time></span>
-        <a href="#projects" class="scroll-more"><span aria-hidden="true">↓</span> Scroll to explore</a>
+        <a href="#about" class="scroll-more"><span aria-hidden="true">↓</span> Scroll to explore</a>
         <button type="button" id="motion" aria-pressed="true"><i class="icon" aria-hidden="true">&#xf04c;</i> <span>Motion on</span></button>
+      </div>
+    </section>
+    <section id="about" class="wrap section split" aria-labelledby="about-title">
+      <div class="about-intro">
+        <h2 id="about-title">About <em>me</em></h2>
+        <div class="location"><i class="icon" aria-hidden="true">&#xf3c5;</i> Lahore, Pakistan</div>
+      </div>
+      <div class="bio">
+        <p>I’m Jawad, a Computer Science student interested in how people use AI to make decisions.</p>
+        <p>In <a href="#cofound" aria-haspopup="dialog">CoFound</a>, I built the interface where founders review proposals from four AI agents and ask for changes. For my <a href="#lab">traffic simulator</a>, I designed a map that lets people compare how different algorithms find a route.</p>
+        <p>Outside the classroom, I’m Co-Head of External Relations at Career Connect Society. I’m looking for an internship in machine learning or data science where I can build tools around real user needs.</p>
+      </div>
+      <div class="education">
+        <h3>Bachelor of Science in Computer Science</h3>
+        <p>FAST-NUCES, Chiniot-Faisalabad Campus<br>August 2024 – Present</p>
+        <details><summary>Relevant coursework <i class="icon" aria-hidden="true">&#xf078;</i></summary><p>Artificial Intelligence, Probability and Statistics, Data Structures and Algorithms, Database Systems, Computer Architecture, Software Engineering, Applied Human-Computer Interaction, Operating Systems and Computer Networks.</p></details>
       </div>
     </section>
     <section id="projects" class="wrap section">
@@ -271,18 +288,8 @@
         </div>
       </div>
     </section>
-    <section id="about" class="wrap section">
-      <div class="split">
-        <div><h2>About <em>me</em></h2><div class="location"><i class="icon" aria-hidden="true">&#xf3c5;</i> Lahore, Pakistan <time class="clock"></time></div></div>
-        <div class="bio">
-          <p>I like questions I can test. How much faster is a TPU for a particular workload? What does an AI agent need to know before it takes its next step?</p>
-          <p>At FAST-NUCES, I’ve explored these questions through deep learning benchmarks, a logic-based agent and a four-agent workspace called CoFound. Outside class, I’m Co-Head of External Relations at Career Connect Society.</p>
-          <h3>Bachelor of Science in Computer Science</h3>
-          <p>FAST-NUCES, Chiniot-Faisalabad Campus<br>August 2024 – Present</p>
-          <details><summary>Relevant coursework <i class="icon" aria-hidden="true">&#xf078;</i></summary><p>Artificial Intelligence, Probability and Statistics, Data Structures and Algorithms, Database Systems, Computer Architecture, Software Engineering, Applied Human-Computer Interaction, Operating Systems and Computer Networks.</p></details>
-        </div>
-      </div>
-      <div id="skills"><h2>Technical <em>skills</em></h2><div class="stack"><div><h3>AI &amp; data science</h3><p>NumPy, Pandas, Scikit-learn, JAX, Keras 3, XLA, Matplotlib, Seaborn, NetworkX, Streamlit</p></div>
+    <section class="wrap section" aria-labelledby="skills-heading">
+      <div id="skills"><h2 id="skills-heading">Technical <em>skills</em></h2><div class="stack"><div><h3>AI &amp; data science</h3><p>NumPy, Pandas, Scikit-learn, JAX, Keras 3, XLA, Matplotlib, Seaborn, NetworkX, Streamlit</p></div>
 <div><h3>Programming languages</h3><p>Python, C, C++, JavaScript, TypeScript, SQL, x86 Assembly</p></div>
 <div><h3>Web &amp; app development</h3><p>HTML, CSS, React, Flask, Electron, PixiJS, Figma</p></div>
 <div><h3>Databases &amp; systems</h3><p>Oracle 11g, PL/SQL, Ubuntu Linux, Docker, Cisco Packet Tracer, Wireshark</p></div>

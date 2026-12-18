@@ -162,6 +162,17 @@ one('#copy').onclick=async()=>{
 };
 
 // Open a related case study without changing the visitor’s gallery filters.
+function showRelated(project){
+  const previous=selected;
+  selected=cards;
+  dialog.addEventListener('close',()=>{selected=previous;},{once:true});
+  showCard(cards.indexOf(project));
+}
+one('.bio a[href="#cofound"]').onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  showRelated(one('#cofound'));
+};
 function relatedProject(id){
   const project=one('#'+id);
   const link=document.createElement('button');
@@ -170,12 +181,7 @@ function relatedProject(id){
   link.style.setProperty('--swatch',project.style.getPropertyValue('--hue'));
   link.textContent=project.querySelector('h3 button').firstChild.textContent;
   link.setAttribute('aria-haspopup','dialog');
-  link.onclick=()=>{
-    const previous=selected;
-    selected=cards;
-    dialog.addEventListener('close',()=>{selected=previous;},{once:true});
-    showCard(cards.indexOf(project));
-  };
+  link.onclick=()=>showRelated(project);
   return link;
 }
 

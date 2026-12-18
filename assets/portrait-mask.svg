@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1145 1374" width="1145" height="1374">
+  <!-- Match the source photograph's coordinate space. Only the jacket fades. -->
+  <defs>
+    <linearGradient id="hem" gradientUnits="userSpaceOnUse" x1="0" y1="852" x2="0" y2="1290">
+      <stop stop-color="#fff"/>
+      <stop offset=".22" stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".56" stop-color="#fff" stop-opacity=".48"/>
+      <stop offset=".85" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sides">
+      <stop stop-color="#000"/>
+      <stop offset=".11" stop-color="#fff"/>
+      <stop offset=".89" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="sleeves"><rect width="1145" height="1374" fill="url(#sides)"/></mask>
+    <filter id="soften" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.6"/></filter>
+  </defs>
+  <path fill="url(#hem)" mask="url(#sleeves)" filter="url(#soften)" d="
+    M 344 349
+    C 346 271 391 210 452 175
+    Q 486 149 541 146
+    Q 598 137 650 164
+    C 689 181 703 202 729 220
+    C 775 246 784 253 791 287
+    Q 813 340 800 371
+    Q 791 401 776 444
+    L 776 451
+    C 790 462 783 492 770 511
+    C 759 538 758 564 735 570
+    Q 728 587 726 600
+    Q 709 644 713 670
+    C 738 700 753 729 792 750
+    C 899 785 1010 825 1102 864
+    Q 1127 870 1131 913
+    L 1160 1070 1160 1320 -12 1320 -12 1230
+    Q 20 1100 68 955
+    Q 80 877 99 868
+    C 192 838 292 797 348 770
+    Q 368 761 430 746
+    C 432 718 456 707 457 683
+    Q 460 666 438 640
+    Q 423 617 409 580
+    C 390 573 389 536 379 520
+    C 367 501 355 460 382 455
+    Q 346 395 344 349 Z"/>
+</svg>
