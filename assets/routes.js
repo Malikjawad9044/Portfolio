@@ -54,7 +54,7 @@ function findRoute(cols,rows,walls,start,goal,method){
     }
     const route=results[active];
     const frames=[...route.order.map(n=>[n,'seen']),...route.path.map(n=>[n,'path'])];
-    const batch=animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.max(1,Math.ceil(frames.length/75)) : frames.length;
+    const batch=animate&&!document.documentElement.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.max(1,Math.ceil(frames.length/75)) : frames.length;
     const draw=()=>{
       for(const [n,style] of frames.splice(0,batch)){
         if(n!==start&&n!==goal)cells[n].className=style;

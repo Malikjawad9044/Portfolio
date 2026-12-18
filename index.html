@@ -1,54 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muhammad Jawad ul Hassan — AI, data &amp; software</title>
-  <meta name="description" content="Explore 13 projects by Muhammad Jawad ul Hassan, a Computer Science student at FAST-NUCES. Compare routing algorithms, explore AI interfaces and see hardware benchmarks.">
-  <meta name="theme-color" content="#f9f9f7">
+  <meta name="description" content="Explore 13 projects by Muhammad Jawad ul Hassan, a Computer Science student at FAST-NUCES. Try interactive demos of agent workflows, routing algorithms and hardware performance.">
+  <meta name="theme-color" content="#090b0a">
   <meta property="og:title" content="Muhammad Jawad ul Hassan — Portfolio">
   <meta property="og:description" content="AI tools, data experiments and software projects from Lahore, Pakistan.">
   <meta property="og:image" content="https://malikjawad9044.github.io/Portfolio/assets/jawad.webp">
-  <link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/monogram.svg?v=3">
   <link rel="canonical" href="https://malikjawad9044.github.io/Portfolio/">
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/studio.css">
+  <link rel="stylesheet" href="assets/studio.css?v=3">
+  <link rel="stylesheet" href="assets/playground.css?v=3">
   <noscript><style>
-    .case-copy{display:block}.project.row{display:block}.project{grid-column:1/-1}
+    .case-copy{display:block}.project.compact{display:block}.launch,#motion,.view-tools{display:none!important}.project{grid-column:1/-1}
     .portrait canvas,.portrait input,.seam,figcaption,.filters,.search,#theme,#menu,#lab,[href="#lab"],#copy,.arrow,.title button:before,.teaser{display:none}
     .title button{pointer-events:none;color:inherit}.case-copy p{margin-block:10px}
   </style></noscript>
-  <script src="assets/studio.js" defer></script>
-  <script src="assets/visuals.js" defer></script>
-  <script src="assets/routes.js" defer></script>
+  <script src="assets/demos.js?v=3" defer></script>
+  <script src="assets/studio.js?v=3" defer></script>
+  <script src="assets/visuals.js?v=3" defer></script>
+  <script src="assets/routes.js?v=3" defer></script>
 </head>
 <body>
+  <svg aria-hidden="true" class="mask-defs" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="silhouette" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.000873362 .000727802)" d="M0 1095 L48 960 Q67 870 108 862 L382 745 L459 680 L460 644 Q428 608 413 558 Q388 560 374 519 Q352 446 383 455 L373 420 L359 399 L354 355 L350 365 L350 319 Q348 259 407 200 L394 201 Q427 165 491 160 L475 157 Q550 134 593 149 Q638 148 700 196 L697 186 Q751 218 769 247 L765 232 Q811 280 799 338 L805 330 Q800 387 760 455 Q786 449 780 486 Q770 545 741 552 Q731 601 693 646 L695 669 L735 731 Q844 793 1100 861 Q1133 867 1145 984 L1145 1374 H0 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
   <a href="#main" class="skip">Skip to content</a>
   <header>
+    <div class="progress" aria-hidden="true"></div>
     <nav class="wrap" aria-label="Main navigation">
-      <a class="logo" href="#home" aria-label="Jawad, home">MJ<span>.</span></a>
+      <a class="logo" href="#home" aria-label="Jawad, home">MJ<span aria-hidden="true">✳</span></a>
       <div id="links">
-        <a href="#projects">Projects</a>
+        <a href="#projects">Work</a>
         <a href="#lab">Route lab</a>
         <a href="#about">About</a>
         <a href="#certifications">Journey</a>
       </div>
       <div class="nav-actions">
-        <button id="theme" aria-label="Switch to dark mode" title="Change theme"><i class="icon" aria-hidden="true">&#xf186;</i><i class="icon" aria-hidden="true">&#xf185;</i></button>
+        <button id="theme" aria-label="Switch to light mode" title="Change theme"><i class="icon" aria-hidden="true">&#xf186;</i><i class="icon" aria-hidden="true">&#xf185;</i></button>
         <a class="pill" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
         <button id="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="links"><i class="icon" aria-hidden="true">&#xf0c9;</i><i class="icon" aria-hidden="true">&#xf00d;</i></button>
       </div>
     </nav>
   </header>
   <main id="main">
-    <section id="home" class="wrap" aria-label="Introduction">
+    <section id="home" aria-label="Introduction">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="wrap stage">
       <div class="intro">
         <div class="available"><span></span>Open to internships</div>
         <h1>Muhammad<br>Jawad <em>ul Hassan.</em></h1>
-        <p class="lead">I’m a Computer Science student at <strong>FAST-NUCES</strong> in Pakistan. I build AI tools, test how models perform and turn data into interactive experiences.</p>
+        <p class="lead">I build AI tools and turn algorithms into things you can play with. I study Computer Science at <strong>FAST-NUCES</strong>.</p>
         <div class="hero-actions">
-          <a class="pill primary" href="#projects">Explore projects <i class="icon" aria-hidden="true">&#xf063;</i></a>
+          <a class="pill primary" href="#projects">Explore 13 projects <i class="icon" aria-hidden="true">&#xf063;</i></a>
           <div class="shortcuts">
             <a href="https://github.com/Malikjawad9044" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="brand" aria-hidden="true">&#xf09b;</i></a>
             <a href="https://www.linkedin.com/in/muhammad-jawad-ul-hassan-5a70b9345/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="brand" aria-hidden="true">&#xf08c;</i></a>
@@ -60,74 +72,89 @@
         <div class="portrait">
           <img src="assets/jawad.webp" alt="Muhammad Jawad ul Hassan" width="1145" height="1374" fetchpriority="high">
           <canvas aria-hidden="true" id="ascii"></canvas>
-          <div class="seam" aria-hidden="true"><span><i class="icon" aria-hidden="true">&#xf07e;</i></span></div>
-          <input type="range" id="reveal" min="0" max="100" value="68" aria-label="Reveal original portrait or ASCII portrait" aria-describedby="hint">
         </div>
-        <figcaption id="hint"><button type="button" data-at="100">Photo</button><span>Drag to compare</span><button type="button" data-at="0">ASCII</button></figcaption>
+        <figcaption id="hint">
+          <button type="button" data-at="100">Photo</button>
+          <input type="range" id="reveal" min="0" max="100" value="100" aria-label="Reveal original portrait or ASCII portrait">
+          <button type="button" data-at="0">ASCII</button>
+        </figcaption>
       </figure>
+      </div>
+      <div class="wrap stage-foot">
+        <span><i class="icon" aria-hidden="true">&#xf0ac;</i> Lahore, PK <time class="clock"></time></span>
+        <a href="#projects" class="scroll-more"><span aria-hidden="true">↓</span> Scroll to explore</a>
+        <button type="button" id="motion" aria-pressed="true"><i class="icon" aria-hidden="true">&#xf04c;</i> <span>Motion on</span></button>
+      </div>
     </section>
     <section id="projects" class="wrap section">
       <div class="section-head">
-        <h2>Selected <em>work</em></h2>
+        <h2>Project <em>playground</em></h2>
         <label class="search"><i class="icon" aria-hidden="true">&#xf002;</i><input type="search" aria-label="Search all projects" placeholder="Search 13 projects" autocomplete="off"><kbd>/</kbd></label>
       </div>
+      <div class="shelf">
       <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="ai" aria-pressed="false">AI &amp; data</button><button type="button" data-filter="web" aria-pressed="false">Web &amp; apps</button><button type="button" data-filter="systems" aria-pressed="false">Systems &amp; networks</button><button type="button" data-filter="games" aria-pressed="false">Games</button></div>
+      <div class="view-tools">
+        <button type="button" id="surprise" aria-label="Open a random demo" title="Open a random demo"><i class="icon" aria-hidden="true">&#xf074;</i> Surprise me</button>
+        <button type="button" id="layout" aria-label="Switch to list view" title="Switch to list view"><i class="icon" aria-hidden="true">&#xf03a;</i></button>
+      </div>
+      </div>
       <output id="count" class="sr" aria-live="polite">13 projects</output>
       <div class="collection">
-        <article class="project feature" data-category="ai" id="cofound">
-          <div class="art cofound"><canvas width="1080" height="620" data-art="cofound" aria-hidden="true"></canvas></div>
+        <article class="project feature" data-category="ai" id="cofound" style="--hue:#adc3ff">
+          <div class="art cofound"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="1080" height="620" data-art="cofound" aria-hidden="true"></canvas></div>
           <div class="spec"><span>AI &amp; data</span><time datetime="2026-12">Dec 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">CoFound<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">An animated workspace for four AI agents and the founder reviewing their plans.</p></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">CoFound<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Guide four AI agents through a startup pitch.</p></div>
           <div class="case-copy">
             <p class="focus">CoFound — Multi-agent startup planning</p>
             <p>In a three-person HCI team, I built the frontend and animated virtual office for a startup planning tool. Founders can see four AI agents at work, review their proposals and request changes.</p><p>The agents share market research, business plans, financial projections and project tasks. I helped build approval steps, conflict resolution and PDF and Word reports. The team also used Node.js, Express.js, the Gemini API and Figma.</p>
             <ul class="tags"><li>React</li><li>TypeScript</li><li>Electron</li><li>PixiJS</li></ul>
           </div>
         </article>
-        <article class="project feature" data-category="ai" id="benchmarks">
-          <div class="art benchmarks"><canvas width="1080" height="620" data-art="benchmarks" aria-hidden="true"></canvas></div>
+        <article class="project feature" data-category="ai" id="benchmarks" style="--hue:#ffae7f">
+          <div class="art benchmarks"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="1080" height="620" data-art="benchmarks" aria-hidden="true"></canvas></div>
           <div class="spec"><span>AI &amp; data</span><time datetime="2026-12">Dec 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">Deep Learning Hardware Performance Benchmarking<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">ResNet-50, DistilBERT and LSTM on a CPU, NVIDIA T4 and Google TPU v5e.</p></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">Deep Learning Benchmarks<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">See how matrix size changes compute time.</p></div>
           <div class="case-copy">
             <p class="focus">Deep Learning Hardware Performance Benchmarking</p>
             <p>I compared ResNet-50, DistilBERT, LSTM and fully connected networks on a CPU, an NVIDIA T4 GPU and a Google TPU v5e.</p><p>I measured 26.2 TFLOP/s on the Google TPU v5e for FP32 matrix multiplication. I also compared how changes in batch size, numerical precision, preprocessing and data transfer affected end-to-end runtime.</p>
             <ul class="tags"><li>JAX</li><li>Keras 3</li><li>XLA</li></ul>
           </div>
         </article>
-        <article class="project feature" data-category="systems" id="campus">
+        <article class="project feature" data-category="systems" id="campus" style="--hue:#6defd2">
           <div class="art campus">
-            <canvas width="1080" height="620" data-art="campus" aria-hidden="true"></canvas>
+            <span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="1080" height="620" data-art="campus" aria-hidden="true"></canvas>
             <svg class="trace" aria-hidden="true" viewBox="0 0 1080 620">
               <path d="M204 479L444 364L603 288M444 364L636 456L715 418M444 364L363 325" pathLength="100"/>
             </svg>
           </div>
           <div class="spec"><span>Systems &amp; networks</span><time datetime="2026-12">Dec 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">Campus Network Design and Simulation<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Three buildings, four VLANs and a test of what happens when a network link fails.</p></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">Campus Network<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Disconnect a link and watch traffic find a backup.</p></div>
           <div class="case-copy">
             <p class="focus">Campus Network Design and Simulation</p>
             <p>I helped design a network for three campus buildings with four VLANs and redundant links. We reserved 124 IP addresses for future growth using VLSM.</p><p>I configured trunking, inter-VLAN routing, DHCP relay and NAT/PAT, then tested OSPF failover. The simulation also covered RIPv2 and packet analysis for TCP and UDP traffic.</p>
             <ul class="tags"><li>Cisco Packet Tracer</li><li>Wireshark</li></ul>
           </div>
         </article>
-        <article class="project feature" data-category="ai" id="traffic">
+        <article class="project feature" data-category="ai" id="traffic" style="--hue:#c8afff">
           <div class="art traffic">
-            <canvas width="1080" height="620" data-art="traffic" aria-hidden="true"></canvas>
+            <span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="1080" height="620" data-art="traffic" aria-hidden="true"></canvas>
             <svg class="trace" aria-hidden="true" viewBox="0 0 1080 620">
               <path transform="translate(530 306) rotate(-20.0535)" d="M-424 0H-212V-144H0V72H210V-1H424" pathLength="100"/>
             </svg>
           </div>
           <div class="spec"><span>AI &amp; data</span><time datetime="2026-05">May 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">AI Traffic Control System<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">A Python routing simulator with an interactive map of the paths different algorithms choose.</p></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">AI Traffic Control<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Draw roadblocks and compare two search algorithms.</p></div>
           <div class="case-copy">
             <p class="focus">AI Traffic Control System</p>
             <p>I built an interactive traffic simulation to compare routes chosen by A*, breadth-first search and uniform cost search.</p><p>I modeled traffic decisions with constraints, knowledge-based systems and neural networks. NetworkX computed the routes and Streamlit displayed the results.</p>
             <ul class="tags"><li>Python</li><li>NetworkX</li><li>Streamlit</li><li>Pandas</li></ul>
-            <div class="out"><a href="#lab" class="try">Try the route lab <i class="icon" aria-hidden="true">&#xf063;</i></a><a href="https://github.com/Malikjawad9044/smart_city_traffic" target="_blank" rel="noopener noreferrer"><i class="brand" aria-hidden="true">&#xf09b;</i> View source</a></div>
+            <div class="out"><a href="#lab" class="try">Open full lab <i class="icon" aria-hidden="true">&#xf063;</i></a><a href="https://github.com/Malikjawad9044/smart_city_traffic" target="_blank" rel="noopener noreferrer"><i class="brand" aria-hidden="true">&#xf09b;</i> View source</a></div>
           </div>
         </article>
-        <article class="project row" data-category="ai" id="wumpus">
+        <article class="project compact" data-category="ai" id="wumpus" style="--hue:#ffc469">
+          <div class="art wumpus"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="900" height="516" data-art="wumpus" aria-hidden="true"></canvas></div>
           <div class="spec"><span>AI &amp; data</span><time datetime="2026-05">May 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">Wumpus World AI Agent<span class="arrow" aria-hidden="true">↗</span></button></h3></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">Wumpus World<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Follow the clues that rule out hidden hazards.</p></div>
           <div class="case-copy">
             <p class="focus">Wumpus World AI Agent</p>
             <p>I built an agent that uses percepts and propositional logic to infer safe moves in a grid with hidden hazards.</p><p>A Flask interface shows the evidence behind the agent’s next move so you can follow its reasoning as it explores the grid.</p>
@@ -135,55 +162,61 @@
             <div class="out"><a href="https://github.com/Malikjawad9044/Wumpus-Pit-game-" target="_blank" rel="noopener noreferrer"><i class="brand" aria-hidden="true">&#xf09b;</i> View source</a></div>
           </div>
         </article>
-        <article class="project row" data-category="ai" id="agricrop">
+        <article class="project compact" data-category="ai" id="agricrop" style="--hue:#d0ee72">
+          <div class="art agricrop"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="900" height="516" data-art="agricrop" aria-hidden="true"></canvas></div>
           <div class="spec"><span>AI &amp; data</span><time datetime="2026-05">May 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">AgriCrop Yield Analysis<span class="arrow" aria-hidden="true">↗</span></button></h3></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">AgriCrop Yield Analysis<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Move one data point and watch the trend change.</p></div>
           <div class="case-copy">
             <p class="focus">AgriCrop Yield Analysis</p>
             <p>Our five-person team studied how environmental factors related to crop yields in a dataset covering 1992 to 2013.</p><p>I used regression, correlation, covariance and normal distribution analysis to study yield patterns. Our dashboard presented scatter plots, bar charts and distributions.</p>
             <ul class="tags"><li>Python</li><li>HTML</li><li>CSS</li><li>Kaggle</li></ul>
           </div>
         </article>
-        <article class="project row" data-category="web" id="hospital">
+        <article class="project compact" data-category="web" id="hospital" style="--hue:#9ec8ff">
+          <div class="art hospital"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="900" height="516" data-art="hospital" aria-hidden="true"></canvas></div>
           <div class="spec"><span>Web &amp; apps</span><time datetime="2026-05">May 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">Hospital Management System<span class="arrow" aria-hidden="true">↗</span></button></h3></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">Hospital Management<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Reserve a time and see how the schedule updates.</p></div>
           <div class="case-copy">
             <p class="focus">Hospital Management System</p>
             <p>I helped build separate workflows for doctors, administrators and patients to manage appointments, billing and medical histories.</p><p>I designed a normalized database with at least seven tables and used joins, subqueries, stored procedures, triggers and functions. The team connected it to the app through a REST API using Node.js and Express.js.</p>
             <ul class="tags"><li>Oracle 11g</li><li>SQL</li><li>PL/SQL</li><li>REST API</li></ul>
           </div>
         </article>
-        <article class="project row" data-category="systems" id="registration">
+        <article class="project compact" data-category="systems" id="registration" style="--hue:#ff9d89">
+          <div class="art registration"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="900" height="516" data-art="registration" aria-hidden="true"></canvas></div>
           <div class="spec"><span>Systems &amp; networks</span><time datetime="2026-05">May 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">Registration Management System<span class="arrow" aria-hidden="true">↗</span></button></h3></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">Registration System<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Let two threads compete for the last seat.</p></div>
           <div class="case-copy">
             <p class="focus">Registration Management System</p>
             <p>I simulated students registering at the same time, giving each student a thread that competed for shared resources.</p><p>I used mutexes and semaphores to protect critical sections, implemented priority scheduling and addressed race conditions and deadlock prevention.</p>
             <ul class="tags"><li>C</li><li>Ubuntu Linux</li><li>Threads</li></ul>
           </div>
         </article>
-        <article class="project row" data-category="web" id="portfolio">
+        <article class="project compact" data-category="web" id="portfolio" style="--hue:#d7ff70">
+          <div class="art portfolio"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="900" height="516" data-art="portfolio" aria-hidden="true"></canvas></div>
           <div class="spec"><span>Web &amp; apps</span><time datetime="2026-05">May 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">Personal Portfolio Website<span class="arrow" aria-hidden="true">↗</span></button></h3></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">This Portfolio<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Rebuild my portrait with letters and symbols.</p></div>
           <div class="case-copy">
             <p class="focus">Personal Portfolio Website</p>
-            <p>I first built this portfolio in May 2026. In the December redesign, I wanted visitors to experiment with the ideas behind my work.</p><p>The portrait maps image brightness to characters. Route Lab lets you compare two search algorithms on a map you draw. I used AI assistance to build and test this version.</p>
+            <p>I first built this portfolio in May 2026. In the December redesign, I wanted visitors to experiment with the ideas behind my work.</p><p>The portrait maps image brightness to characters. Route Lab lets you compare two search algorithms on a map you draw. Each of the 13 projects has a small browser experiment. I used AI assistance to build and test this version.</p>
             <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
             <div class="out"><a href="https://github.com/Malikjawad9044/Portfolio" target="_blank" rel="noopener noreferrer"><i class="brand" aria-hidden="true">&#xf09b;</i> View source</a></div>
           </div>
         </article>
-        <article class="project row" data-category="web" id="agriculture">
+        <article class="project compact" data-category="web" id="agriculture" style="--hue:#79ead4">
+          <div class="art agriculture"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="900" height="516" data-art="agriculture" aria-hidden="true"></canvas></div>
           <div class="spec"><span>Web &amp; apps</span><time datetime="2026-04">Apr 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">Agricultural Analytics Web Application<span class="arrow" aria-hidden="true">↗</span></button></h3></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">Agricultural Analytics<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Pick a field to compare crop production.</p></div>
           <div class="case-copy">
             <p class="focus">Agricultural Analytics Web Application — GDGoC Build with AI Hackathon</p>
             <p>A teammate and I built a web app that lets users explore regional crop data and estimated yields on an interactive map.</p><p>We connected the map to the backend so users could view crop information, yield estimates and production data for each region.</p>
             <ul class="tags"><li>Full-stack development</li><li>Interactive maps</li></ul>
           </div>
         </article>
-        <article class="project row" data-category="games" id="breakout">
+        <article class="project compact" data-category="games" id="breakout" style="--hue:#ffb679">
+          <div class="art breakout"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="900" height="516" data-art="breakout" aria-hidden="true"></canvas></div>
           <div class="spec"><span>Games</span><time datetime="2026-02">Feb 2026</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">Atari Breakout Arcade Game<span class="arrow" aria-hidden="true">↗</span></button></h3></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">Assembly Arcade Physics<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Change the launch angle and trace every bounce.</p></div>
           <div class="case-copy">
             <p class="focus">Atari Breakout Arcade Game</p>
             <p>I programmed keyboard input, ball movement and collision detection in x86 Assembly for a brick-breaking arcade game.</p><p>The game tracks lives and scores, handles win and loss conditions, and uses BIOS and DOS interrupts for sound and keyboard controls.</p>
@@ -191,18 +224,20 @@
             <div class="out"><a href="https://github.com/Malikjawad9044/COAL_Project" target="_blank" rel="noopener noreferrer"><i class="brand" aria-hidden="true">&#xf09b;</i> View source</a></div>
           </div>
         </article>
-        <article class="project row" data-category="games" id="cpp">
+        <article class="project compact" data-category="games" id="cpp" style="--hue:#c3a2ff">
+          <div class="art cpp"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="900" height="516" data-art="cpp" aria-hidden="true"></canvas></div>
           <div class="spec"><span>Games</span><time datetime="2024-12">Dec 2024</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">Object-Oriented Game Development<span class="arrow" aria-hidden="true">↗</span></button></h3></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">Object-Oriented Game<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Switch characters to cross a puzzle board.</p></div>
           <div class="case-copy">
             <p class="focus">Object-Oriented Game Development</p>
             <p>I built a multi-level C++ game with interacting characters using object-oriented design.</p><p>I used encapsulation to keep each character’s state with its behavior. Inheritance and polymorphism let different characters respond to the same actions across game levels.</p>
             <ul class="tags"><li>C++</li><li>OOP</li></ul>
           </div>
         </article>
-        <article class="project row" data-category="web" id="fitness">
+        <article class="project compact" data-category="web" id="fitness" style="--hue:#ff9d82">
+          <div class="art fitness"><span aria-hidden="true" class="launch"><i class="icon">&#xf04b;</i> Try demo</span><canvas width="900" height="516" data-art="fitness" aria-hidden="true"></canvas></div>
           <div class="spec"><span>Web &amp; apps</span><time datetime="2024-12">Dec 2024</time></div>
-          <div class="title"><h3><button type="button" aria-haspopup="dialog">Powerhouse Fitness Centre Website<span class="arrow" aria-hidden="true">↗</span></button></h3></div>
+          <div class="title"><h3><button type="button" aria-haspopup="dialog">Powerhouse Fitness<span class="arrow" aria-hidden="true">↗</span></button></h3><p class="teaser">Find a class and test the booking form.</p></div>
           <div class="case-copy">
             <p class="focus">Powerhouse Fitness Centre Website</p>
             <p>I built a responsive fitness website with Home, About, Contact and Shop pages.</p><p>I implemented client-side form validation, interactive navigation and CSS animations across screen sizes.</p>
@@ -215,7 +250,7 @@
     <section id="lab" class="section">
       <div class="wrap lab-grid">
         <div class="lab-intro">
-          <div class="eyebrow"><span class="signal"></span>Interactive demo</div>
+          <div class="eyebrow"><span class="signal"></span>Featured experiment</div>
           <h2>Route <em>lab</em></h2>
           <p>How many cells does a search visit before it finds the goal? Try two algorithms on the same map, inspired by my traffic control project.</p>
           <p class="note">Tap or drag across the grid to draw walls. Tap a wall to erase it. Both searches move one cell at a time, without diagonals.</p>
@@ -294,7 +329,13 @@
   <footer class="wrap"><span>© <span id="year">2026</span> Muhammad Jawad ul Hassan</span><a href="#home">Back to top <i class="icon" aria-hidden="true">&#xf062;</i></a></footer>
   <dialog id="study" aria-labelledby="study-name">
     <div class="dialog-tools"><span id="project-date"></span><button type="button" aria-label="Close project" id="close"><i class="icon" aria-hidden="true">&#xf00d;</i></button></div>
-    <div class="dialog-inner"><h2 id="study-name"></h2><div id="study-body"></div></div>
+    <div class="dialog-inner">
+      <h2 id="study-name"></h2>
+      <div class="study-grid">
+        <section id="demo" aria-label="Interactive project demo"></section>
+        <div id="study-body"></div>
+      </div>
+    </div>
     <div class="paging">
       <button id="prev" aria-label="Previous project">← Previous</button>
       <a id="share-project" href="#projects" title="Copy project link"><i class="icon" aria-hidden="true">&#xf0c1;</i> <span aria-live="polite">Copy link</span></a>

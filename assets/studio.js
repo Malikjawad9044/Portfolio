@@ -5,13 +5,13 @@ const toggle = one('#theme');
 function applyTheme(dark) {
   document.documentElement.classList.toggle('dark',dark);
   toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  one('meta[name=theme-color]').content = dark ? '#101114' : '#f9f9f7';
+  one('meta[name=theme-color]').content = dark ? '#090b0a' : '#f9f9f7';
 }
-try { applyTheme(localStorage.getItem('mj-theme') === 'dark'); } catch { applyTheme(false); }
+try { applyTheme(localStorage.getItem('mj-playground-theme') !== 'light'); } catch { applyTheme(true); }
 toggle.onclick = () => {
   const dark = !document.documentElement.classList.contains('dark');
   applyTheme(dark);
-  try { localStorage.setItem('mj-theme',dark ? 'dark' : 'light'); } catch {}
+  try { localStorage.setItem('mj-playground-theme',dark ? 'dark' : 'light'); } catch {}
 };
 const nav = one('#links');
 const menu = one('#menu');
@@ -25,6 +25,8 @@ document.addEventListener('focusin',e => {if(!e.target.closest('nav')) setMenu(f
 const navLinks = many('#links a');
 const navSections = [...navLinks.map(link=>one(link.hash)),one('#contact')];
 function markCurrent() {
+  const scroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+  document.documentElement.style.setProperty('--read',Math.min(1,Math.max(0,window.scrollY/scroll)));
   let current = null;
   for(const section of navSections) {
     if(section.getBoundingClientRect().top < 138) current = section;
@@ -48,15 +50,39 @@ function filter(){
   filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===group)));
   one('#count').textContent=selected.length+' project'+(selected.length===1?'':'s');
   one('#empty').hidden=!!selected.length;
+  one('#surprise').disabled=!selected.length;
+  one('.collection').classList.toggle('filtered',selected.length!==cards.length);
+  markCurrent();
 }
 for (const btn of filters) btn.onclick=()=>{group=btn.dataset.filter;filter();};
 search.oninput=filter;
 one('#empty button').onclick=()=>{search.value='';group='all';filter();search.focus();};
 const dialog=one('#study');
 let currentCard=0;
+one('#layout').onclick=()=>{
+  const list=one('.collection').classList.toggle('list');
+  const title=list?'Switch to grid view':'Switch to list view';
+  one('#layout').setAttribute('aria-label',title);
+  one('#layout').title=title;
+  one('#layout i').textContent=list?'\uf00a':'\uf03a';
+};
+one('#surprise').onclick=()=>{if(selected.length)showCard(Math.floor(Math.random()*selected.length));};
+const demoPanel=one('#demo');
+let restore=null;
+function resetDemo(){
+  if(restore)restore();
+  restore=null;
+  demoPanel.replaceChildren();
+  demoPanel.className='';
+}
+
 function showCard(index) {
   currentCard=(index+selected.length)%selected.length;
   const card=selected[currentCard];
+  resetDemo();
+  demoPanel.style.setProperty('--tone',card.style.getPropertyValue('--hue'));
+  if(experiments[card.id])restore=experiments[card.id](demoPanel);
+
   one('#study-name').textContent=card.querySelector('.focus').textContent;
   one('#project-date').textContent=[...card.querySelector('.spec').children].map(el=>el.textContent).join(' / ');
   const body=one('#study-body');
@@ -66,7 +92,8 @@ function showCard(index) {
   one('#share-project span').textContent='Copy link';
   if(cards.some(item=>location.hash==='#'+item.id))
     history.replaceState(null,'','#'+card.id);
-  if(!dialog.open) dialog.showModal();
+  if(!dialog.open)dialog.showModal();
+  else one('#close').focus({preventScroll:true});
   dialog.scrollTop=0;
 }
 cards.forEach(card=>card.querySelector('button').onclick=()=>showCard(selected.indexOf(card)));
@@ -76,7 +103,10 @@ one('#close').onclick=()=>dialog.close();
 dialog.addEventListener('click',e=>{
   const r=dialog.getBoundingClientRect();
   const outside=e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
-  if(e.target.closest('.try') || outside) dialog.close();
+  if(e.target.closest('.try')){
+    resetDemo();
+    dialog.close();
+  }else if(outside) dialog.close();
 });
 // Each case study has a permanent, static-host-friendly link.
 function openSharedProject(){
@@ -87,6 +117,7 @@ function openSharedProject(){
 }
 window.addEventListener('hashchange',openSharedProject);
 dialog.addEventListener('close',()=>{
+  resetDemo();
   if(cards.some(card=>location.hash==='#'+card.id))history.replaceState(null,'','#projects');
 });
 openSharedProject();
@@ -103,6 +134,7 @@ one('#share-project').onclick=async e=>{
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey) return;
   if(dialog.open) {
+    if(e.target.closest?.('#demo'))return;
     if(e.key==='ArrowRight')showCard(currentCard+1);
     if(e.key==='ArrowLeft')showCard(currentCard-1);
     return;
@@ -113,7 +145,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Karachi'});
-function timeNow(){one('.clock').textContent=clock.format(new Date())+' PKT';}
+function timeNow(){many('.clock').forEach(el=>el.textContent=clock.format(new Date())+' PKT');}
 timeNow();setInterval(timeNow,15000);
 one('#year').textContent=new Date().getFullYear();
 const form=one('#contact-form');
